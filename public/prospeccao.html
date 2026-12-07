@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise de Perfis</title>
+<meta name="claude:search" content="Painel de prospecção para gestoras de social media: analisa um perfil do Instagram a partir dos números dos Reels e monta mensagens de abordagem prontas para WhatsApp, direct do Instagram e e-mail. Tem lista de perfis com status, indicadores, gráfico de visualizações por Reel, diagnóstico e botões de copiar. Parecido com um CRM simples de prospecção.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ferramenta de trabalho, objetiva, como uma ficha de prospecção bem feita.
+   IDEA: a ficha do cliente em potencial: números no topo, diagnóstico, e a mensagem pronta para colar.
+   PICTURE: barras das visualizações de cada Reel, separando vídeos curtos e longos.
+   COLOUR and TYPE: marca Performance Social, grafite #0f172a com verde #059669; Inter.
+   LAYOUT: lista de perfis à esquerda, ficha à direita; no celular a lista vira um seletor. */
+:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#0b1120);--panel:light-dark(#fff,#111a2e);--ink:light-dark(#0f172a,#e2e8f0);--mute:light-dark(#64748b,#94a3b8);--line:light-dark(#e2e8f0,#1e293b);--acc:light-dark(#059669,#34d399);--accbg:light-dark(#ecfdf5,#06281f);--warn:light-dark(#b45309,#fbbf24);--warnbg:light-dark(#fffbeb,#2a1f05);--long:light-dark(#94a3b8,#475569);--top:#0f172a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:#0f172a;color:#f1f5f9;padding:14px max(4vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top b{font-weight:600}.top .sp{flex:1}
+.logo{width:30px;height:30px;border-radius:8px;background:#1e293b;display:grid;place-items:center}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;max-width:1240px;margin:0 auto;padding:20px max(3vw,16px) 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.list{display:grid;gap:6px;align-content:start}
+.pitem{display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;border:1px solid transparent;background:none;text-align:left;cursor:pointer;width:100%}
+.pitem:hover{background:var(--panel)}.pitem.on{background:var(--panel);border-color:var(--line)}
+.av{width:38px;height:38px;border-radius:50%;background:#0f172a;color:#34d399;display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.av.big{width:64px;height:64px;font-size:22px}
+.small{font-size:13px;color:var(--mute)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap}
+.chip.g{background:var(--accbg);color:var(--acc)}.chip.w{background:var(--warnbg);color:var(--warn)}
+.btn{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px;font-weight:500}
+.btn{text-decoration:none;display:inline-flex;align-items:center;color:inherit}.btn:hover{border-color:var(--mute)}.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.top .btn{background:#1e293b;border-color:#334155;color:#f1f5f9}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.pitem:focus-visible,.tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:18px;margin:0 0 12px}
+.head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.bio{white-space:pre-line;font-size:14px;color:var(--mute);margin:8px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .v{font-size:clamp(22px,2.6vw,28px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .l{font-size:13px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:13px}
+.bar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
+.bar .f{height:18px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar .f i{display:block;height:100%;border-radius:5px;background:var(--acc)}.bar .f i.l{background:var(--long)}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ins{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ins li{border-left:3px solid var(--long);padding:2px 0 2px 12px}
+.ins li.forte{border-color:var(--acc)}.ins li.oport{border-color:var(--warn)}
+.ins b{display:block;font-size:15px}.ins span{font-size:14px;color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:500;font-size:14px}
+.tab.on{background:#0f172a;color:#fff;border-color:#0f172a}
+:root[data-theme=dark] .tab.on{background:var(--acc);border-color:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tab.on{background:var(--acc);border-color:var(--acc)}}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);font-size:15px;line-height:1.55;resize:vertical}
+#msg{min-height:300px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+input,select{min-height:42px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--bg);font-size:16px;width:100%}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sep{height:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:6px 4px}
+td{padding:4px;border-top:1px solid var(--line)}td input{min-height:38px;font-size:15px}
+.scroll{overflow-x:auto}
+.checks{display:flex;gap:14px;flex-wrap:wrap}.checks label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink)}
+.checks input{width:18px;min-height:18px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);max-width:min(560px,92vw);width:100%;padding:20px}
+dialog::backdrop{background:rgba(15,23,42,.5)}
+#mob{display:none}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.list{display:none}#mob{display:block}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.bar .f i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="logo" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 15 L8 9 L11 12 L17 5" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <b>Análise de perfis</b><span class="small" style="color:#94a3b8">prospecção</span>
+  <span class="sp"></span>
+  <button class="btn" id="bMe">Meus dados</button>
+  <button class="btn" id="bImp">Importar</button>
+  <button class="btn" id="bNew">+ Novo perfil</button>
+</header>
+<div class="wrap">
+  <nav class="list" id="list" aria-label="Perfis"></nav>
+  <main>
+    <label id="mob">Perfil<select id="mobSel"></select></label>
+    <div id="view"></div>
+  </main>
+</div>
+
+<dialog id="dMe"><h2>Seus dados (vão na assinatura)</h2>
+  <div class="form"><label>Seu nome<input id="meNome"></label><label>Empresa ou @<input id="meEmp"></label><label>Seu WhatsApp<input id="meWa" inputmode="tel"></label></div>
+  <div class="sep"></div><div class="row"><button class="btn p" id="meOk">Salvar</button></div></dialog>
+<dialog id="dImp"><h2>Importar ou exportar</h2>
+  <p class="small">Cole aqui o JSON de um perfil (o Claude pode gerar para você) ou copie todos os perfis para guardar um backup.</p>
+  <textarea id="impTx" rows="8" placeholder='{"handle":"...","reels":[...]}'></textarea>
+  <div class="sep"></div><div class="row"><button class="btn p" id="impOk">Importar</button><button class="btn" id="expAll">Copiar backup de todos</button><button class="btn" id="impX">Fechar</button><span class="small" id="impMsg"></span></div></dialog>
+
+<script>
+{
+const KEY='ps-prospeccao-v1';
+const STATUS=['A abordar','Mensagem enviada','Respondeu','Reunião marcada','Fechou','Sem interesse'];
+const FELIPE={id:'felipebrockmann',handle:'felipebrockmann',nome:'Felipe Brockmann',chamar:'Dr. Felipe',nicho:'Advocacia: Direito Imobiliário, Civil e Processo Civil',publico:'escritórios de advocacia',cidade:'Brasília/DF',seguidores:1600,seguindo:403,posts:228,
+bio:'Advogado especialista em:\nDireito Imobiliário | Civil | Processo Civil\nbrockmann.adv.br\nBrasília/DF',coletado:'2026-12-07',status:'A abordar',contatoWa:'',contatoEmail:'',
+checks:{cta:false,foto:true},
+notas:'Bio só lista as áreas; não diz o que fazer (agendar, chamar no WhatsApp). O site aparece como texto na bio e o link clicável é um encurtador (abrir.link): conferir se leva ao WhatsApp. Conferir também os destaques. Conteúdo informativo e alinhado ao nicho imobiliário, o que é ótimo para a OAB. Legendas longas.',
+reels:[
+{data:'2026-07-17',plays:417,likes:17,coms:0,dur:45,tema:'Abandono do lar'},
+{data:'2026-06-25',plays:257,likes:6,coms:0,dur:107,tema:'Sinal na compra'},
+{data:'2026-06-16',plays:408,likes:20,coms:0,dur:124,tema:'Dívidas ocultas'},
+{data:'2026-05-28',plays:376,likes:18,coms:0,dur:158,tema:'Cláusulas abusivas'},
+{data:'2026-05-14',plays:360,likes:14,coms:2,dur:118,tema:'Histórico do vendedor'},
+{data:'2026-05-13',plays:389,likes:23,coms:4,dur:118,tema:'Análise de contrato'},
+{data:'2026-04-18',plays:687,likes:19,coms:2,dur:34,tema:'Regularização de imóvel'},
+{data:'2026-04-13',plays:608,likes:21,coms:1,dur:41,tema:'Usucapião'},
+{data:'2026-03-11',plays:337,likes:17,coms:0,dur:87,tema:'Vizinhança'},
+{data:'2026-03-04',plays:429,likes:18,coms:1,dur:37,tema:'Regularização de imóvel'},
+{data:'2026-03-02',plays:439,likes:19,coms:0,dur:39,tema:'Distrato'},
+{data:'2026-02-28',plays:682,likes:37,coms:3,dur:44,tema:'Usucapião'}]};
+
+let st;
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||!Array.isArray(st.perfis))st={perfis:[FELIPE],sel:'felipebrockmann',me:{nome:'',emp:'',wa:''}};
+let tab='whats',edit=false,tom='consultivo';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isFinite(n)?n:0};
+const f0=n=>Math.round(n).toLocaleString('pt-BR');
+const f1=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const pct=n=>(n*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const br=s=>pd(s).toLocaleDateString('pt-BR');
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const cur=()=>st.perfis.find(p=>p.id===st.sel)||st.perfis[0];
+const ini=n=>String(n||'?').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+
+function calc(p){
+  const r=(p.reels||[]).filter(x=>x.data&&x.plays>0).sort((a,b)=>pd(b.data)-pd(a.data));
+  const seg=+p.seguidores||1,n=r.length;
+  const P=avg(r.map(x=>+x.plays)),L=avg(r.map(x=>+x.likes)),C=avg(r.map(x=>+x.coms));
+  const curt=r.filter(x=>+x.dur<=60),lon=r.filter(x=>+x.dur>60);
+  const pc=avg(curt.map(x=>+x.plays)),pl=avg(lon.map(x=>+x.plays));
+  const span=n>1?(pd(r[0].data)-pd(r[n-1].data))/864e5:0;
+  const temas={};r.forEach(x=>{const t=(x.tema||'').trim();if(t){(temas[t]=temas[t]||[]).push(+x.plays)}});
+  const tl=Object.entries(temas).map(([t,v])=>({t,m:avg(v),q:v.length})).sort((a,b)=>b.m-a.m);
+  return{r,n,P,L,C,engF:(L+C)/seg,engP:P?(L+C)/P:0,alc:P/seg,freq:span>0?n/(span/30.4):0,
+    dias:n?Math.round((today()-pd(r[0].data))/864e5):null,ult:n?r[0].data:null,curt,lon,pc,pl,top:r.slice().sort((a,b)=>b.plays-a.plays)[0],tl};
+}
+
+function insights(p,m){
+  const o=[];
+  if(m.tl.length>1&&m.tl[0].m>m.P*1.15)o.push({k:'forte',t:'Tema que mais rende: '+m.tl[0].t.toLowerCase(),d:'Média de '+f0(m.tl[0].m)+' visualizações, contra '+f0(m.P)+' no geral.',f:'os vídeos sobre '+m.tl[0].t.toLowerCase()+' foram os que mais rodaram (média de '+f0(m.tl[0].m)+' visualizações)'});
+  if(m.curt.length>=2&&m.lon.length>=2){
+    const d=m.pc/m.pl-1;
+    if(d>=.2)o.push({k:'oport',t:'Vídeos curtos rendem '+f0(d*100)+'% mais',d:'Até 60s: média de '+f0(m.pc)+' visualizações ('+m.curt.length+' vídeos). Acima de 60s: '+f0(m.pl)+' ('+m.lon.length+' vídeos). Vale priorizar o formato curto.',f:'seus Reels de até 1 minuto têm em média '+f0(m.pc)+' visualizações, contra '+f0(m.pl)+' dos mais longos, cerca de '+f0(d*100)+'% a mais'});
+    else if(d<=-.2)o.push({k:'forte',t:'Vídeos longos seguram bem',d:'Acima de 60s: média de '+f0(m.pl)+' visualizações, contra '+f0(m.pc)+' dos curtos.',f:'seus vídeos mais longos rendem mais que os curtos, o que mostra uma audiência que gosta de aprofundamento'});
+  }
+  if(m.dias!=null&&m.dias>30)o.push({k:'oport',t:'Sem Reels há '+m.dias+' dias',d:'O último foi em '+br(m.ult)+'. Antes disso a frequência era de '+f1(m.freq)+' Reels por mês.',f:'o último Reel é de '+br(m.ult)+', então dá para retomar aproveitando o que já funcionou'});
+  else if(m.freq&&m.freq<4)o.push({k:'oport',t:'Frequência baixa: '+f1(m.freq)+' Reels por mês',d:'Uma constância de 1 a 2 vídeos por semana costuma dar mais alcance.',f:'a frequência está em torno de '+f1(m.freq)+' Reels por mês'});
+  if(m.n&&m.C/Math.max(m.L,1)<.1)o.push({k:'oport',t:'Pouca conversa nos comentários',d:'Média de '+f1(m.C)+' comentário por Reel para '+f1(m.L)+' curtidas. Falta uma pergunta ou chamada no fim do vídeo.',f:'os vídeos recebem curtidas, mas quase nenhum comentário'});
+  if(m.engF>=.03)o.push({k:'forte',t:'Base engajada',d:'Engajamento de '+pct(m.engF)+' sobre os seguidores.',f:'a base de seguidores é bem engajada ('+pct(m.engF)+')'});
+  const c=p.checks||{};
+  if(!c.cta)o.push({k:'oport',t:'Bio sem chamada para ação',d:'A bio diz o que faz, mas não diz o próximo passo (agendar, chamar no WhatsApp).',f:'a bio não leva a pessoa a um próximo passo, como chamar no WhatsApp'});
+  if(c.whats===false)o.push({k:'oport',t:'Sem link direto para WhatsApp',d:'Quem chega pelo conteúdo precisa de um caminho de um clique.',f:''});
+  if(c.foto)o.push({k:'forte',t:'Foto profissional',d:'Passa autoridade logo de cara.',f:''});
+  if(c.destaques===false)o.push({k:'oport',t:'Destaques a organizar',d:'Destaques com áreas de atuação, como funciona e depoimentos permitidos ajudam a converter.',f:''});
+  return o;
+}
+
+const oab=p=>/advoc|advog|jur[ií]d|direito/i.test((p.nicho||'')+(p.publico||''));
+function msgs(p,m,ins){
+  const me=st.me,nome=me.nome||'(seu nome)',emp=me.emp?', da '+me.emp:'';
+  const cham=p.chamar||String(p.nome||'').split(' ')[0];
+  const fr=ins.filter(i=>i.f);const pos=fr.filter(i=>i.k==='forte'),neg=fr.filter(i=>i.k==='oport');
+  const two=[pos[0],neg[0]||pos[1],].filter(Boolean);if(two.length<2&&neg[1])two.push(neg[1]);
+  const three=[...two,...fr.filter(i=>!two.includes(i))].slice(0,3);
+  const lei=oab(p)?', sempre dentro das regras do Provimento 205 da OAB':'';
+  const pub=p.publico||'perfis profissionais';
+  const ganho=oab(p)?'mais alcance e mais autoridade para o seu nome':'mais alcance e mais clientes chegando pelo perfil';
+  const dir=tom==='direto';
+  const w=['Oi, '+cham+', tudo bem? Aqui é '+nome+emp+'.','',
+    'Trabalho com Instagram para '+pub+' e fiz uma análise rápida do seu perfil (@'+p.handle+').','',
+    (two.length>1?'Duas coisas me chamaram atenção:':'Uma coisa me chamou atenção:'),...two.map(i=>'• '+cap(i.f)+'.'),'',
+    'Dá para transformar isso em '+ganho+lei+'.','',
+    dir?'Tem 15 minutos essa semana para eu te mostrar o plano?':'Posso te mandar o diagnóstico completo, sem compromisso?'].join('\n');
+  const i1=two[0];
+  const ig=['Oi, '+cham+'! Acompanhei seus últimos Reels e gostei muito da linha de conteúdo.',
+    i1?'Reparei que '+i1.f+'.':'',
+    (two[1]?'Também vi que '+two[1].f+'. ':'')+'Tenho algumas ideias de ajuste que podem aumentar bastante o alcance'+lei+'.',
+    dir?'Posso te chamar no WhatsApp para mostrar?':'Quer que eu te mande por aqui um diagnóstico rápido?'].filter(Boolean).join('\n\n');
+  const sub='Análise do seu Instagram (@'+p.handle+'): '+three.length+' pontos';
+  const e=['Assunto: '+sub,'','Olá, '+cham+',','',
+    'Meu nome é '+nome+(me.emp?', da '+me.emp+',':'')+' e trabalho com gestão de Instagram para '+pub+'. Analisei os seus últimos '+m.n+' Reels e separei o que encontrei:','',
+    ...three.map((i,k)=>(k+1)+'. '+cap(i.f)+'.'),'',
+    'Em resumo: o conteúdo já tem boa base, e com ajustes de formato, constância e chamada para ação dá para gerar '+ganho+lei+'.','',
+    dir?'Que tal uma conversa de 15 minutos esta semana? Me diga o melhor dia e horário.':'Se fizer sentido, posso te enviar um plano de conteúdo para os próximos 30 dias, sem compromisso.','',
+    'Um abraço,',nome,me.emp||'',me.wa?'WhatsApp: '+me.wa:''].filter((l,k,a)=>!(l===''&&a[k-1]==='')).join('\n').trim();
+  return{whats:w,insta:ig,email:e};
+}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+function renderList(){
+  $('list').innerHTML=st.perfis.map(p=>'<button class="pitem'+(p.id===st.sel?' on':'')+'" data-id="'+esc(p.id)+'"><span class="av">'+esc(ini(p.nome))+'</span><span><b style="font-size:14px">'+esc(p.nome||p.handle)+'</b><br><span class="small">@'+esc(p.handle)+'</span><br><span class="chip'+(p.status==='Fechou'?' g':'')+'">'+esc(p.status||'A abordar')+'</span></span></button>').join('')||'<p class="small">Nenhum perfil ainda.</p>';
+  $('mobSel').innerHTML=st.perfis.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===st.sel?' selected':'')+'>'+esc(p.nome||p.handle)+' · '+esc(p.status)+'</option>').join('');
+}
+
+function render(){
+  renderList();const p=cur();
+  if(!p){$('view').innerHTML='<div class="card"><h1>Nenhum perfil</h1><p class="small">Clique em “+ Novo perfil”.</p></div>';return}
+  if(edit)return renderEdit(p);
+  const m=calc(p),ins=insights(p,m);
+  const auto=msgs(p,m,ins),ov=(p.msg||{})[tab];
+  const mx=Math.max(...m.r.map(x=>+x.plays),1);
+  const kp=[[f0(m.P),'visualizações por Reel'],[pct(m.engF),'engajamento sobre seguidores'],[pct(m.alc),'alcance: views ÷ seguidores'],[f1(m.freq),'Reels por mês'],[m.dias==null?'—':m.dias+' dias','desde o último Reel']];
+  const wa=String(p.contatoWa||'').replace(/\D/g,'');
+  $('view').innerHTML=
+  '<section class="card"><div class="head"><span class="av big">'+esc(ini(p.nome))+'</span><div style="flex:1;min-width:220px"><h1>'+esc(p.nome)+'</h1>'+
+  '<div class="small">@'+esc(p.handle)+' · '+esc(p.nicho)+' · '+esc(p.cidade)+'</div>'+
+  '<div class="row" style="margin-top:8px"><span class="chip">'+f0(p.seguidores)+' seguidores</span><span class="chip">'+f0(p.seguindo)+' seguindo</span><span class="chip">'+f0(p.posts)+' posts</span><span class="small">dados de '+br(p.coletado)+'</span></div>'+
+  '<p class="bio">'+esc(p.bio)+'</p></div>'+
+  '<div class="row" style="align-self:flex-start"><label style="min-width:170px">Status<select id="stSel">'+STATUS.map(s=>'<option'+(s===p.status?' selected':'')+'>'+s+'</option>').join('')+'</select></label></div></div>'+
+  '<div class="row" style="margin-top:12px"><a class="btn" href="https://www.instagram.com/'+encodeURIComponent(p.handle)+'/" target="_blank" rel="noopener">Abrir no Instagram</a><button class="btn" id="bEd">Editar dados</button><button class="btn" id="bExp">Copiar JSON</button><button class="btn" id="bDel">Excluir</button></div></section>'+
+  '<div class="kpis">'+kp.map(k=>'<div class="kpi"><div class="v">'+k[0]+'</div><div class="l">'+k[1]+'</div></div>').join('')+'</div>'+
+  '<div class="grid2"><section class="card"><h2>Visualizações por Reel</h2><div class="bars">'+
+  m.r.map(x=>'<div class="bar"><span class="t" title="'+esc(x.tema)+'">'+esc(x.tema||br(x.data))+'</span><span class="f"><i class="'+(+x.dur>60?'l':'')+'" style="width:'+(x.plays/mx*100).toFixed(1)+'%"></i></span><span class="n">'+f0(x.plays)+'</span></div>').join('')+
+  '</div><div class="legend"><span><i style="background:var(--acc)"></i>até 60s</span><span><i style="background:var(--long)"></i>acima de 60s</span><span>mais recente no topo · '+m.n+' Reels</span></div></section>'+
+  '<section class="card"><h2>Diagnóstico</h2><ul class="ins">'+ins.map(i=>'<li class="'+i.k+'"><b>'+esc(i.t)+'</b><span>'+esc(i.d)+'</span></li>').join('')+'</ul>'+
+  (p.notas?'<p class="note"><b>Suas notas:</b> '+esc(p.notas)+'</p>':'')+'</section></div>'+
+  '<section class="card" style="margin-top:16px"><h2>Mensagem pronta</h2><div class="row" style="justify-content:space-between"><div class="tabs" role="tablist">'+
+  [['whats','WhatsApp'],['insta','Direct do Instagram'],['email','E-mail']].map(t=>'<button class="tab'+(tab===t[0]?' on':'')+'" data-tab="'+t[0]+'" role="tab" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>').join('')+
+  '</div><label style="min-width:160px">Tom<select id="tom"><option value="consultivo"'+(tom==='consultivo'?' selected':'')+'>Consultivo</option><option value="direto"'+(tom==='direto'?' selected':'')+'>Direto</option></select></label></div>'+
+  '<textarea id="msg" aria-label="Mensagem">'+esc(ov??auto[tab])+'</textarea>'+
+  '<div class="row" style="margin-top:10px"><button class="btn p" id="bCopy">Copiar mensagem</button><button class="btn" id="bReset"'+(ov==null?' disabled':'')+'>Voltar ao texto automático</button>'+
+  (tab==='whats'&&wa?'<a class="btn" href="https://wa.me/'+wa+'?text='+encodeURIComponent(ov??auto.whats)+'" target="_blank" rel="noopener">Abrir no WhatsApp</a>':'')+
+  '<span class="small" id="cpMsg">'+(st.me.nome?'':'Preencha “Meus dados” para assinar com seu nome.')+'</span></div>'+
+  (tab==='email'&&p.contatoEmail?'<p class="note">E-mail do contato: '+esc(p.contatoEmail)+'</p>':'')+
+  (oab(p)?'<p class="note">Advocacia: a mensagem não promete resultado nem fala em captação de clientes de forma direta, para respeitar o Provimento 205/2021 da OAB.</p>':'')+'</section>';
+  $('stSel').onchange=e=>{p.status=e.target.value;save();renderList()};
+  $('bEd').onclick=()=>{edit=true;render()};
+  $('bDel').onclick=e=>{if(e.target.dataset.a){st.perfis=st.perfis.filter(x=>x!==p);st.sel=st.perfis[0]?.id;save();render()}else{e.target.dataset.a=1;e.target.textContent='Clique de novo para excluir'}};
+  $('bExp').onclick=()=>copy(JSON.stringify(p,null,1),'cpMsg','JSON copiado.');
+  $('tom').onchange=e=>{tom=e.target.value;render()};
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+  $('msg').oninput=e=>{p.msg=p.msg||{};p.msg[tab]=e.target.value;save();$('bReset').disabled=false};
+  $('bReset').onclick=()=>{if(p.msg)delete p.msg[tab];save();render()};
+  $('bCopy').onclick=()=>copy($('msg').value,'cpMsg','Copiado! É só colar.');
+}
+
+function copy(t,id,ok){
+  const done=()=>{$(id).textContent=ok};
+  try{navigator.clipboard.writeText(t).then(done,()=>{fallback(t);done()})}catch(e){fallback(t);done()}
+}
+function fallback(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+
+function renderEdit(p){
+  const F=[['nome','Nome'],['handle','@ do Instagram'],['chamar','Como chamar na mensagem'],['nicho','Nicho'],['publico','Você trabalha com (ex.: escritórios de advocacia)'],['cidade','Cidade'],['seguidores','Seguidores','n'],['seguindo','Seguindo','n'],['posts','Posts','n'],['coletado','Data da coleta','d'],['contatoWa','WhatsApp do contato'],['contatoEmail','E-mail do contato']];
+  const C=[['cta','Bio com chamada para ação'],['whats','Link direto para WhatsApp'],['destaques','Destaques organizados'],['foto','Foto profissional']];
+  $('view').innerHTML='<section class="card"><h2>Dados do perfil</h2><div class="form">'+
+  F.map(f=>'<label>'+f[1]+'<input data-f="'+f[0]+'" type="'+(f[2]==='d'?'date':'text')+'"'+(f[2]==='n'?' inputmode="numeric"':'')+' value="'+esc(p[f[0]])+'"></label>').join('')+'</div>'+
+  '<div class="sep"></div><label>Bio<textarea data-f="bio" rows="4">'+esc(p.bio)+'</textarea></label><div class="sep"></div>'+
+  '<div class="checks">'+C.map(c=>'<label><input type="checkbox" data-c="'+c[0]+'"'+((p.checks||{})[c[0]]?' checked':'')+'>'+c[1]+'</label>').join('')+'</div><div class="sep"></div>'+
+  '<label>Suas notas<textarea data-f="notas" rows="3">'+esc(p.notas)+'</textarea></label></section>'+
+  '<section class="card" style="margin-top:16px"><h2>Reels</h2><p class="small">Copie do perfil: data, visualizações, curtidas, comentários, duração em segundos e o tema.</p><div class="scroll"><table><thead><tr><th>Data</th><th>Views</th><th>Curtidas</th><th>Coment.</th><th>Seg.</th><th>Tema</th><th></th></tr></thead><tbody>'+
+  (p.reels||[]).map((r,i)=>'<tr><td><input type="date" data-r="'+i+'" data-k="data" value="'+esc(r.data)+'"></td>'+['plays','likes','coms','dur'].map(k=>'<td><input inputmode="numeric" style="width:80px" data-r="'+i+'" data-k="'+k+'" value="'+esc(r[k])+'"></td>').join('')+'<td><input style="min-width:150px" data-r="'+i+'" data-k="tema" value="'+esc(r.tema)+'"></td><td><button class="btn" data-rm="'+i+'" aria-label="Remover">×</button></td></tr>').join('')+
+  '</tbody></table></div><div class="row" style="margin-top:10px"><button class="btn" id="addR">+ Reel</button></div></section>'+
+  '<div class="row" style="margin-top:16px"><button class="btn p" id="bOk">Salvar e ver análise</button></div>';
+  const pull=()=>{
+    document.querySelectorAll('[data-f]').forEach(i=>{const k=i.dataset.f;p[k]=['seguidores','seguindo','posts'].includes(k)?num(i.value):i.value});
+    p.handle=String(p.handle).replace(/^@|https?:\/\/(www\.)?instagram\.com\/|\/$/g,'');
+    p.checks={};document.querySelectorAll('[data-c]').forEach(i=>p.checks[i.dataset.c]=i.checked);
+    document.querySelectorAll('[data-r]').forEach(i=>{const r=p.reels[+i.dataset.r];r[i.dataset.k]=i.dataset.k==='data'||i.dataset.k==='tema'?i.value:num(i.value)});
+    save();
+  };
+  $('addR').onclick=()=>{pull();p.reels.push({data:'',plays:0,likes:0,coms:0,dur:0,tema:''});renderEdit(p)};
+  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{pull();p.reels.splice(+b.dataset.rm,1);renderEdit(p)});
+  $('bOk').onclick=()=>{pull();edit=false;render()};
+}
+
+function add(p){
+  p.id=p.id||(p.handle||'perfil')+'-'+Date.now().toString(36);
+  if(st.perfis.some(x=>x.id===p.id))p.id+='-'+Date.now().toString(36);
+  p.reels=Array.isArray(p.reels)?p.reels:[];p.checks=p.checks||{};p.status=p.status||'A abordar';
+  st.perfis.unshift(p);st.sel=p.id;save();
+}
+$('list').onclick=e=>{const b=e.target.closest('[data-id]');if(b){st.sel=b.dataset.id;edit=false;save();render()}};
+$('mobSel').onchange=e=>{st.sel=e.target.value;edit=false;save();render()};
+$('bNew').onclick=()=>{const t=new Date();add({handle:'',nome:'Novo perfil',chamar:'',nicho:'',publico:'',cidade:'',seguidores:0,seguindo:0,posts:0,bio:'',coletado:t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'),reels:[]});edit=true;render()};
+$('bMe').onclick=()=>{$('meNome').value=st.me.nome;$('meEmp').value=st.me.emp;$('meWa').value=st.me.wa;$('dMe').showModal()};
+$('meOk').onclick=()=>{st.me={nome:$('meNome').value.trim(),emp:$('meEmp').value.trim(),wa:$('meWa').value.trim()};save();$('dMe').close();render()};
+$('bImp').onclick=()=>{$('impMsg').textContent='';$('dImp').showModal()};
+$('impX').onclick=()=>$('dImp').close();
+$('expAll').onclick=()=>copy(JSON.stringify(st.perfis),'impMsg','Backup copiado.');
+$('impOk').onclick=()=>{
+  try{let d=JSON.parse($('impTx').value);d=Array.isArray(d)?d:[d];
+    d.forEach(p=>{if(p&&typeof p==='object'){const i=st.perfis.findIndex(x=>x.id&&x.id===p.id);if(i>=0)st.perfis[i]=p;else add(p)}});
+    if(d[0]?.id)st.sel=d[0].id;save();$('impTx').value='';$('dImp').close();edit=false;render()}
+  catch(e){$('impMsg').textContent='Não consegui ler esse JSON.'}
+};
+render();
+}
+</script>
+</body>
+</html>
