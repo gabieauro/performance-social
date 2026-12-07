@@ -128,9 +128,30 @@ reels:[
 {data:'2026-03-02',plays:439,likes:19,coms:0,dur:39,tema:'Distrato'},
 {data:'2026-02-28',plays:682,likes:37,coms:3,dur:44,tema:'Usucapião'}]};
 
+const BRUNO={id:'brunodonascimento.psi',handle:'brunodonascimento.psi',nome:'Bruno do Nascimento',chamar:'Bruno',nicho:'Psicologia clínica: psicopatologia, personalidade e trauma',publico:'psicólogos',cidade:'Brasília/DF',seguidores:1400,seguindo:323,posts:212,
+bio:'Psicólogo | CRP 01/23518\nPsicopatologia • Personalidade • Trauma\nA terapia como um encontro com quem você é.\nlinktr.ee/brunodonascimento.psi',coletado:'2026-12-07',status:'A abordar',contatoWa:'',contatoEmail:'',
+checks:{cta:false,foto:true},
+notas:'Reel fixado de 27/07/2024 (sobre o que é terapia) tem 50,4 mil visualizações: ficou fora das médias por ser antigo e fora da curva, mas mostra que o tema viraliza. Os vídeos de família são pessoais (maternidade e paternidade) e explodem; os educativos com texto longo ficam entre 150 e 580. Link da bio é Linktree: conferir se tem WhatsApp. Ele roda Google Ads para o site brunodonascimento.com.br, ou seja, já investe em atrair pacientes.',
+reels:[
+{data:'2026-11-25',plays:254,likes:12,coms:1,dur:35,tema:'Escala 6x1 e saúde mental'},
+{data:'2026-11-18',plays:279,likes:21,coms:0,dur:33,tema:'Cansaço de fim de ano'},
+{data:'2026-10-29',plays:157,likes:11,coms:0,dur:47,tema:'Perfeccionismo'},
+{data:'2026-10-24',plays:582,likes:22,coms:6,dur:160,tema:'Diagnóstico além da depressão'},
+{data:'2026-10-21',plays:154,likes:10,coms:0,dur:46,tema:'Carga mental feminina'},
+{data:'2026-10-13',plays:325,likes:18,coms:0,dur:46,tema:'Compulsão alimentar'},
+{data:'2026-10-11',plays:3700,likes:139,coms:28,dur:7,tema:'Família'},
+{data:'2026-10-07',plays:201,likes:11,coms:1,dur:32,tema:'Frustração nos relacionamentos'},
+{data:'2026-10-06',plays:7600,likes:364,coms:11,dur:31,tema:'Família'},
+{data:'2026-09-28',plays:200,likes:16,coms:1,dur:29,tema:'Gratificação instantânea'},
+{data:'2026-09-22',plays:389,likes:16,coms:1,dur:34,tema:'Ansiedade na adolescência'}]};
+const SEEDS=[FELIPE,BRUNO];
 let st;
 try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!st||!Array.isArray(st.perfis))st={perfis:[FELIPE],sel:'felipebrockmann',me:{nome:'',emp:'',wa:''}};
+if(!st||!Array.isArray(st.perfis))st={perfis:[],sel:null,me:{nome:'',emp:'',wa:''}};
+if(!Array.isArray(st.vistos))st.vistos=st.perfis.map(p=>p.id);
+st.me=st.me||{nome:'',emp:'',wa:''};
+SEEDS.forEach(sd=>{if(!st.vistos.includes(sd.id)){st.vistos.push(sd.id);if(!st.perfis.some(p=>p.id===sd.id)){st.perfis.push(JSON.parse(JSON.stringify(sd)));st.sel=sd.id}}});
+if(!st.perfis.some(p=>p.id===st.sel))st.sel=st.perfis[0]?.id;
 let tab='whats',edit=false,tom='consultivo';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -161,34 +182,39 @@ function calc(p){
 
 function insights(p,m){
   const o=[];
-  if(m.tl.length>1&&m.tl[0].m>m.P*1.15)o.push({k:'forte',t:'Tema que mais rende: '+m.tl[0].t.toLowerCase(),d:'Média de '+f0(m.tl[0].m)+' visualizações, contra '+f0(m.P)+' no geral.',f:'os vídeos sobre '+m.tl[0].t.toLowerCase()+' foram os que mais rodaram (média de '+f0(m.tl[0].m)+' visualizações)'});
+  const resto=m.tl.length?avg(m.r.filter(x=>(x.tema||'').trim()!==m.tl[0].t).map(x=>+x.plays)):0;
+  if(m.tl.length>1&&m.tl[0].m>resto*1.15)o.push({k:'forte',t:'Tema que mais rende: '+m.tl[0].t.toLowerCase(),d:'Média de '+f0(m.tl[0].m)+' visualizações, contra '+f0(resto)+' dos demais vídeos.',f:'os vídeos sobre '+m.tl[0].t.toLowerCase()+' foram os que mais rodaram (média de '+f0(m.tl[0].m)+' visualizações, contra '+f0(resto)+' dos demais)'});
   if(m.curt.length>=2&&m.lon.length>=2){
     const d=m.pc/m.pl-1;
     if(d>=.2)o.push({k:'oport',t:'Vídeos curtos rendem '+f0(d*100)+'% mais',d:'Até 60s: média de '+f0(m.pc)+' visualizações ('+m.curt.length+' vídeos). Acima de 60s: '+f0(m.pl)+' ('+m.lon.length+' vídeos). Vale priorizar o formato curto.',f:'seus Reels de até 1 minuto têm em média '+f0(m.pc)+' visualizações, contra '+f0(m.pl)+' dos mais longos, cerca de '+f0(d*100)+'% a mais'});
     else if(d<=-.2)o.push({k:'forte',t:'Vídeos longos seguram bem',d:'Acima de 60s: média de '+f0(m.pl)+' visualizações, contra '+f0(m.pc)+' dos curtos.',f:'seus vídeos mais longos rendem mais que os curtos, o que mostra uma audiência que gosta de aprofundamento'});
   }
   if(m.dias!=null&&m.dias>30)o.push({k:'oport',t:'Sem Reels há '+m.dias+' dias',d:'O último foi em '+br(m.ult)+'. Antes disso a frequência era de '+f1(m.freq)+' Reels por mês.',f:'o último Reel é de '+br(m.ult)+', então dá para retomar aproveitando o que já funcionou'});
+  else if(m.freq>=4)o.push({k:'forte',t:'Constância boa: '+f1(m.freq)+' Reels por mês',d:'Último Reel há '+m.dias+' dias. A base de rotina já existe.',f:'você mantém uma constância ótima, cerca de '+f1(m.freq)+' Reels por mês'});
   else if(m.freq&&m.freq<4)o.push({k:'oport',t:'Frequência baixa: '+f1(m.freq)+' Reels por mês',d:'Uma constância de 1 a 2 vídeos por semana costuma dar mais alcance.',f:'a frequência está em torno de '+f1(m.freq)+' Reels por mês'});
-  if(m.n&&m.C/Math.max(m.L,1)<.1)o.push({k:'oport',t:'Pouca conversa nos comentários',d:'Média de '+f1(m.C)+' comentário por Reel para '+f1(m.L)+' curtidas. Falta uma pergunta ou chamada no fim do vídeo.',f:'os vídeos recebem curtidas, mas quase nenhum comentário'});
   if(m.engF>=.03)o.push({k:'forte',t:'Base engajada',d:'Engajamento de '+pct(m.engF)+' sobre os seguidores.',f:'a base de seguidores é bem engajada ('+pct(m.engF)+')'});
   const c=p.checks||{};
   if(!c.cta)o.push({k:'oport',t:'Bio sem chamada para ação',d:'A bio diz o que faz, mas não diz o próximo passo (agendar, chamar no WhatsApp).',f:'a bio não leva a pessoa a um próximo passo, como chamar no WhatsApp'});
+  if(m.n&&m.C/Math.max(m.L,1)<.1)o.push({k:'oport',t:'Pouca conversa nos comentários',d:'Média de '+f1(m.C)+' comentário por Reel para '+f1(m.L)+' curtidas. Falta uma pergunta ou chamada no fim do vídeo.',f:'os vídeos recebem curtidas, mas pouca conversa nos comentários (média de '+f1(m.C)+' por Reel)'});
   if(c.whats===false)o.push({k:'oport',t:'Sem link direto para WhatsApp',d:'Quem chega pelo conteúdo precisa de um caminho de um clique.',f:''});
   if(c.foto)o.push({k:'forte',t:'Foto profissional',d:'Passa autoridade logo de cara.',f:''});
   if(c.destaques===false)o.push({k:'oport',t:'Destaques a organizar',d:'Destaques com áreas de atuação, como funciona e depoimentos permitidos ajudam a converter.',f:''});
   return o;
 }
 
-const oab=p=>/advoc|advog|jur[ií]d|direito/i.test((p.nicho||'')+(p.publico||''));
+const regra=p=>{const t=(p.nicho||'')+' '+(p.publico||'')+' '+(p.bio||'');
+  if(/advoc|advog|jur[ií]d|direito/i.test(t))return{lei:'Provimento 205 da OAB',ganho:'mais alcance e mais autoridade para o seu nome',nota:'Advocacia: a mensagem não promete resultado nem fala em captação de clientes de forma direta, para respeitar o Provimento 205/2021 da OAB.'};
+  if(/psic[oó]|CRP/i.test(t))return{lei:'Código de Ética do Psicólogo',ganho:'mais alcance e mais gente conhecendo o seu trabalho',nota:'Psicologia: a mensagem não promete resultado nem usa sensacionalismo, em linha com o Código de Ética Profissional do Psicólogo (CFP).'};
+  return null};
 function msgs(p,m,ins){
   const me=st.me,nome=me.nome||'(seu nome)',emp=me.emp?', da '+me.emp:'';
   const cham=p.chamar||String(p.nome||'').split(' ')[0];
   const fr=ins.filter(i=>i.f);const pos=fr.filter(i=>i.k==='forte'),neg=fr.filter(i=>i.k==='oport');
   const two=[pos[0],neg[0]||pos[1],].filter(Boolean);if(two.length<2&&neg[1])two.push(neg[1]);
   const three=[...two,...fr.filter(i=>!two.includes(i))].slice(0,3);
-  const lei=oab(p)?', sempre dentro das regras do Provimento 205 da OAB':'';
+  const rg=regra(p),lei=rg?', sempre dentro das regras do '+rg.lei:'';
   const pub=p.publico||'perfis profissionais';
-  const ganho=oab(p)?'mais alcance e mais autoridade para o seu nome':'mais alcance e mais clientes chegando pelo perfil';
+  const ganho=rg?rg.ganho:'mais alcance e mais clientes chegando pelo perfil';
   const dir=tom==='direto';
   const w=['Oi, '+cham+', tudo bem? Aqui é '+nome+emp+'.','',
     'Trabalho com Instagram para '+pub+' e fiz uma análise rápida do seu perfil (@'+p.handle+').','',
@@ -204,7 +230,7 @@ function msgs(p,m,ins){
   const e=['Assunto: '+sub,'','Olá, '+cham+',','',
     'Meu nome é '+nome+(me.emp?', da '+me.emp+',':'')+' e trabalho com gestão de Instagram para '+pub+'. Analisei os seus últimos '+m.n+' Reels e separei o que encontrei:','',
     ...three.map((i,k)=>(k+1)+'. '+cap(i.f)+'.'),'',
-    'Em resumo: o conteúdo já tem boa base, e com ajustes de formato, constância e chamada para ação dá para gerar '+ganho+lei+'.','',
+    'Em resumo: o conteúdo já tem boa base, e com ajustes de formato, linha de conteúdo e chamada para ação dá para gerar '+ganho+lei+'.','',
     dir?'Que tal uma conversa de 15 minutos esta semana? Me diga o melhor dia e horário.':'Se fizer sentido, posso te enviar um plano de conteúdo para os próximos 30 dias, sem compromisso.','',
     'Um abraço,',nome,me.emp||'',me.wa?'WhatsApp: '+me.wa:''].filter((l,k,a)=>!(l===''&&a[k-1]==='')).join('\n').trim();
   return{whats:w,insta:ig,email:e};
@@ -246,7 +272,7 @@ function render(){
   (tab==='whats'&&wa?'<a class="btn" href="https://wa.me/'+wa+'?text='+encodeURIComponent(ov??auto.whats)+'" target="_blank" rel="noopener">Abrir no WhatsApp</a>':'')+
   '<span class="small" id="cpMsg">'+(st.me.nome?'':'Preencha “Meus dados” para assinar com seu nome.')+'</span></div>'+
   (tab==='email'&&p.contatoEmail?'<p class="note">E-mail do contato: '+esc(p.contatoEmail)+'</p>':'')+
-  (oab(p)?'<p class="note">Advocacia: a mensagem não promete resultado nem fala em captação de clientes de forma direta, para respeitar o Provimento 205/2021 da OAB.</p>':'')+'</section>';
+  (regra(p)?'<p class="note">'+esc(regra(p).nota)+'</p>':'')+'</section>';
   $('stSel').onchange=e=>{p.status=e.target.value;save();renderList()};
   $('bEd').onclick=()=>{edit=true;render()};
   $('bDel').onclick=e=>{if(e.target.dataset.a){st.perfis=st.perfis.filter(x=>x!==p);st.sel=st.perfis[0]?.id;save();render()}else{e.target.dataset.a=1;e.target.textContent='Clique de novo para excluir'}};
