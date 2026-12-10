@@ -144,7 +144,22 @@ reels:[
 {data:'2026-10-06',plays:7600,likes:364,coms:11,dur:31,tema:'Família'},
 {data:'2026-09-28',plays:200,likes:16,coms:1,dur:29,tema:'Gratificação instantânea'},
 {data:'2026-09-22',plays:389,likes:16,coms:1,dur:34,tema:'Ansiedade na adolescência'}]};
-const SEEDS=[FELIPE,BRUNO];
+const VLADERSON={id:'vladersonmacedo',handle:'vladersonmacedo',nome:'Vladerson Lima',chamar:'Vladerson',nicho:'Criador de conteúdo: humor, família e sertão (Vô JB)',publico:'criadores de conteúdo',cidade:'Tauá/CE',seguidores:57600,seguindo:2400,posts:303,
+bio:'Vô JB / Dia-a-dia / Família / Sertão\nTauá CE - Quiterianópolis CE\nParcerias/Direct\n@aline.rodrigues95',coletado:'2026-12-10',status:'A abordar',contatoWa:'',contatoEmail:'',
+checks:{cta:true,foto:true,whats:false},
+notas:'Perfil verificado. O Vô JB (Seu José Benigno, 101 anos) é o carro-chefe: o vídeo de memes passou de 113 mil visualizações. Já vende publi (Avelloz motos, Vonix Tá Limpo Tauá) e a da Avelloz está fixada. A bio pede parcerias só pelo direct: não tem link, e-mail comercial, mídia kit nem destaque de parcerias. Dois Reels de 03 e 04/12 têm só 8 e 6 visualizações (provavelmente Reels de teste ou arquivados): ficaram fora das médias.',
+reels:[
+{data:'2026-12-08',plays:11400,likes:324,coms:82,dur:71,tema:'Publi Vonix',publi:true},
+{data:'2026-12-07',plays:8000,likes:1000,coms:196,dur:86,tema:'Vô JB'},
+{data:'2026-12-07',plays:68200,likes:1500,coms:127,dur:101,tema:'Publi Avelloz',publi:true},
+{data:'2026-12-06',plays:4700,likes:180,coms:11,dur:21,tema:'Filha'},
+{data:'2026-12-05',plays:10600,likes:878,coms:149,dur:44,tema:'Vô JB'},
+{data:'2026-12-04',plays:17100,likes:2500,coms:461,dur:36,tema:'Vô JB'},
+{data:'2026-12-02',plays:7400,likes:452,coms:24,dur:17,tema:'Vô JB'},
+{data:'2026-12-02',plays:5100,likes:114,coms:0,dur:58,tema:'Frase motivacional'},
+{data:'2026-12-01',plays:16700,likes:2000,coms:279,dur:38,tema:'Vô JB'},
+{data:'2026-12-01',plays:113700,likes:9200,coms:333,dur:40,tema:'Vô JB'}]};
+const SEEDS=[FELIPE,BRUNO,VLADERSON];
 let st;
 try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!st||!Array.isArray(st.perfis))st={perfis:[],sel:null,me:{nome:'',emp:'',wa:''}};
@@ -182,8 +197,12 @@ function calc(p){
 
 function insights(p,m){
   const o=[];
-  const resto=m.tl.length?avg(m.r.filter(x=>(x.tema||'').trim()!==m.tl[0].t).map(x=>+x.plays)):0;
-  if(m.tl.length>1&&m.tl[0].m>resto*1.15)o.push({k:'forte',t:'Tema que mais rende: '+m.tl[0].t.toLowerCase(),d:'Média de '+f0(m.tl[0].m)+' visualizações, contra '+f0(resto)+' dos demais vídeos.',f:'os vídeos sobre '+m.tl[0].t.toLowerCase()+' foram os que mais rodaram (média de '+f0(m.tl[0].m)+' visualizações, contra '+f0(resto)+' dos demais)'});
+  const tt=m.tl.find(x=>x.q>=2),lc=s=>/\b[A-ZÀ-Ú]{2,}\b/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1);
+  const resto=tt?avg(m.r.filter(x=>(x.tema||'').trim()!==tt.t).map(x=>+x.plays)):0;
+  if(tt&&m.tl.length>1&&tt.m>resto*1.15)o.push({k:'forte',t:'Tema que mais rende: '+lc(tt.t),d:'Média de '+f0(tt.m)+' visualizações, contra '+f0(resto)+' dos demais vídeos.',f:'os vídeos sobre '+lc(tt.t)+' foram os que mais rodaram (média de '+f0(tt.m)+' visualizações, contra '+f0(resto)+' dos demais)'});
+  const pub=m.r.filter(x=>x.publi),npub=avg(m.r.filter(x=>!x.publi).map(x=>+x.plays));
+  if(pub.length&&npub){const b=pub.slice().sort((a,c)=>c.plays-a.plays)[0],x=b.plays/npub;
+    if(x>=1.5)o.push({k:'forte',t:'Publi que performa: '+lc(b.tema||'publi'),d:f0(b.plays)+' visualizações, '+f1(x)+' vezes a média dos vídeos sem publi ('+f0(npub)+'). Prova de resultado para vender a próxima.',f:'a '+lc(b.tema||'publi')+' teve '+f0(b.plays)+' visualizações, '+f1(x)+' vezes a média dos seus outros vídeos'});}
   if(m.curt.length>=2&&m.lon.length>=2){
     const d=m.pc/m.pl-1;
     if(d>=.2)o.push({k:'oport',t:'Vídeos curtos rendem '+f0(d*100)+'% mais',d:'Até 60s: média de '+f0(m.pc)+' visualizações ('+m.curt.length+' vídeos). Acima de 60s: '+f0(m.pl)+' ('+m.lon.length+' vídeos). Vale priorizar o formato curto.',f:'seus Reels de até 1 minuto têm em média '+f0(m.pc)+' visualizações, contra '+f0(m.pl)+' dos mais longos, cerca de '+f0(d*100)+'% a mais'});
@@ -195,7 +214,7 @@ function insights(p,m){
   if(m.engF>=.03)o.push({k:'forte',t:'Base engajada',d:'Engajamento de '+pct(m.engF)+' sobre os seguidores.',f:'a base de seguidores é bem engajada ('+pct(m.engF)+')'});
   const c=p.checks||{};
   if(!c.cta)o.push({k:'oport',t:'Bio sem chamada para ação',d:'A bio diz o que faz, mas não diz o próximo passo (agendar, chamar no WhatsApp).',f:'a bio não leva a pessoa a um próximo passo, como chamar no WhatsApp'});
-  if(m.n&&m.C/Math.max(m.L,1)<.1)o.push({k:'oport',t:'Pouca conversa nos comentários',d:'Média de '+f1(m.C)+' comentário por Reel para '+f1(m.L)+' curtidas. Falta uma pergunta ou chamada no fim do vídeo.',f:'os vídeos recebem curtidas, mas pouca conversa nos comentários (média de '+f1(m.C)+' por Reel)'});
+  if(m.n&&m.C<5&&m.C/Math.max(m.L,1)<.1)o.push({k:'oport',t:'Pouca conversa nos comentários',d:'Média de '+f1(m.C)+' comentário por Reel para '+f1(m.L)+' curtidas. Falta uma pergunta ou chamada no fim do vídeo.',f:'os vídeos recebem curtidas, mas pouca conversa nos comentários (média de '+f1(m.C)+' por Reel)'});
   if(c.whats===false)o.push({k:'oport',t:'Sem link direto para WhatsApp',d:'Quem chega pelo conteúdo precisa de um caminho de um clique.',f:''});
   if(c.foto)o.push({k:'forte',t:'Foto profissional',d:'Passa autoridade logo de cara.',f:''});
   if(c.destaques===false)o.push({k:'oport',t:'Destaques a organizar',d:'Destaques com áreas de atuação, como funciona e depoimentos permitidos ajudam a converter.',f:''});
@@ -205,6 +224,7 @@ function insights(p,m){
 const regra=p=>{const t=(p.nicho||'')+' '+(p.publico||'')+' '+(p.bio||'');
   if(/advoc|advog|jur[ií]d|direito/i.test(t))return{lei:'Provimento 205 da OAB',ganho:'mais alcance e mais autoridade para o seu nome',nota:'Advocacia: a mensagem não promete resultado nem fala em captação de clientes de forma direta, para respeitar o Provimento 205/2021 da OAB.'};
   if(/psic[oó]|CRP/i.test(t))return{lei:'Código de Ética do Psicólogo',ganho:'mais alcance e mais gente conhecendo o seu trabalho',nota:'Psicologia: a mensagem não promete resultado nem usa sensacionalismo, em linha com o Código de Ética Profissional do Psicólogo (CFP).'};
+  if(/criador|influenc|parceria|publi/i.test(t))return{lei:'',ganho:'mais parcerias e mais bem pagas, com relatório de resultado para cada marca',ig:'organizar suas parcerias e valorizar cada publi',resumo:'você já tem audiência e resultado comprovado em publi; com mídia kit e tabela de preços dá para fechar',oferta:'posso te enviar um modelo de mídia kit montado com os seus números, sem compromisso',nota:'Criador de conteúdo: o argumento não é alcance (ele já tem), é profissionalizar as parcerias com mídia kit, preço por entrega e relatório para a marca.'};
   return null};
 function msgs(p,m,ins){
   const me=st.me,nome=me.nome||'(seu nome)',emp=me.emp?', da '+me.emp:'';
@@ -212,7 +232,7 @@ function msgs(p,m,ins){
   const fr=ins.filter(i=>i.f);const pos=fr.filter(i=>i.k==='forte'),neg=fr.filter(i=>i.k==='oport');
   const two=[pos[0],neg[0]||pos[1],].filter(Boolean);if(two.length<2&&neg[1])two.push(neg[1]);
   const three=[...two,...fr.filter(i=>!two.includes(i))].slice(0,3);
-  const rg=regra(p),lei=rg?', sempre dentro das regras do '+rg.lei:'';
+  const rg=regra(p),lei=rg&&rg.lei?', sempre dentro das regras do '+rg.lei:'';
   const pub=p.publico||'perfis profissionais';
   const ganho=rg?rg.ganho:'mais alcance e mais clientes chegando pelo perfil';
   const dir=tom==='direto';
@@ -224,14 +244,14 @@ function msgs(p,m,ins){
   const i1=two[0];
   const ig=['Oi, '+cham+'! Acompanhei seus últimos Reels e gostei muito da linha de conteúdo.',
     i1?'Reparei que '+i1.f+'.':'',
-    (two[1]?'Também vi que '+two[1].f+'. ':'')+'Tenho algumas ideias de ajuste que podem aumentar bastante o alcance'+lei+'.',
+    (two[1]?'Também vi que '+two[1].f+'. ':'')+'Tenho algumas ideias para '+(rg&&rg.ig||'aumentar bastante o alcance')+lei+'.',
     dir?'Posso te chamar no WhatsApp para mostrar?':'Quer que eu te mande por aqui um diagnóstico rápido?'].filter(Boolean).join('\n\n');
   const sub='Análise do seu Instagram (@'+p.handle+'): '+three.length+' pontos';
   const e=['Assunto: '+sub,'','Olá, '+cham+',','',
     'Meu nome é '+nome+(me.emp?', da '+me.emp+',':'')+' e trabalho com gestão de Instagram para '+pub+'. Analisei os seus últimos '+m.n+' Reels e separei o que encontrei:','',
     ...three.map((i,k)=>(k+1)+'. '+cap(i.f)+'.'),'',
-    'Em resumo: o conteúdo já tem boa base, e com ajustes de formato, linha de conteúdo e chamada para ação dá para gerar '+ganho+lei+'.','',
-    dir?'Que tal uma conversa de 15 minutos esta semana? Me diga o melhor dia e horário.':'Se fizer sentido, posso te enviar um plano de conteúdo para os próximos 30 dias, sem compromisso.','',
+    'Em resumo: '+(rg&&rg.resumo?rg.resumo+' '+ganho:'o conteúdo já tem boa base, e com ajustes de formato, linha de conteúdo e chamada para ação dá para gerar '+ganho)+lei+'.','',
+    dir?'Que tal uma conversa de 15 minutos esta semana? Me diga o melhor dia e horário.':'Se fizer sentido, '+(rg&&rg.oferta||'posso te enviar um plano de conteúdo para os próximos 30 dias, sem compromisso')+'.','',
     'Um abraço,',nome,me.emp||'',me.wa?'WhatsApp: '+me.wa:''].filter((l,k,a)=>!(l===''&&a[k-1]==='')).join('\n').trim();
   return{whats:w,insta:ig,email:e};
 }
@@ -298,15 +318,15 @@ function renderEdit(p){
   '<div class="sep"></div><label>Bio<textarea data-f="bio" rows="4">'+esc(p.bio)+'</textarea></label><div class="sep"></div>'+
   '<div class="checks">'+C.map(c=>'<label><input type="checkbox" data-c="'+c[0]+'"'+((p.checks||{})[c[0]]?' checked':'')+'>'+c[1]+'</label>').join('')+'</div><div class="sep"></div>'+
   '<label>Suas notas<textarea data-f="notas" rows="3">'+esc(p.notas)+'</textarea></label></section>'+
-  '<section class="card" style="margin-top:16px"><h2>Reels</h2><p class="small">Copie do perfil: data, visualizações, curtidas, comentários, duração em segundos e o tema.</p><div class="scroll"><table><thead><tr><th>Data</th><th>Views</th><th>Curtidas</th><th>Coment.</th><th>Seg.</th><th>Tema</th><th></th></tr></thead><tbody>'+
-  (p.reels||[]).map((r,i)=>'<tr><td><input type="date" data-r="'+i+'" data-k="data" value="'+esc(r.data)+'"></td>'+['plays','likes','coms','dur'].map(k=>'<td><input inputmode="numeric" style="width:80px" data-r="'+i+'" data-k="'+k+'" value="'+esc(r[k])+'"></td>').join('')+'<td><input style="min-width:150px" data-r="'+i+'" data-k="tema" value="'+esc(r.tema)+'"></td><td><button class="btn" data-rm="'+i+'" aria-label="Remover">×</button></td></tr>').join('')+
+  '<section class="card" style="margin-top:16px"><h2>Reels</h2><p class="small">Copie do perfil: data, visualizações, curtidas, comentários, duração em segundos e o tema. Marque “Publi” nos vídeos patrocinados.</p><div class="scroll"><table><thead><tr><th>Data</th><th>Views</th><th>Curtidas</th><th>Coment.</th><th>Seg.</th><th>Tema</th><th>Publi</th><th></th></tr></thead><tbody>'+
+  (p.reels||[]).map((r,i)=>'<tr><td><input type="date" data-r="'+i+'" data-k="data" value="'+esc(r.data)+'"></td>'+['plays','likes','coms','dur'].map(k=>'<td><input inputmode="numeric" style="width:80px" data-r="'+i+'" data-k="'+k+'" value="'+esc(r[k])+'"></td>').join('')+'<td><input style="min-width:150px" data-r="'+i+'" data-k="tema" value="'+esc(r.tema)+'"></td><td><input type="checkbox" style="width:20px;min-height:20px" aria-label="Publi" data-r="'+i+'" data-k="publi"'+(r.publi?' checked':'')+'></td><td><button class="btn" data-rm="'+i+'" aria-label="Remover">×</button></td></tr>').join('')+
   '</tbody></table></div><div class="row" style="margin-top:10px"><button class="btn" id="addR">+ Reel</button></div></section>'+
   '<div class="row" style="margin-top:16px"><button class="btn p" id="bOk">Salvar e ver análise</button></div>';
   const pull=()=>{
     document.querySelectorAll('[data-f]').forEach(i=>{const k=i.dataset.f;p[k]=['seguidores','seguindo','posts'].includes(k)?num(i.value):i.value});
     p.handle=String(p.handle).replace(/^@|https?:\/\/(www\.)?instagram\.com\/|\/$/g,'');
     p.checks={};document.querySelectorAll('[data-c]').forEach(i=>p.checks[i.dataset.c]=i.checked);
-    document.querySelectorAll('[data-r]').forEach(i=>{const r=p.reels[+i.dataset.r];r[i.dataset.k]=i.dataset.k==='data'||i.dataset.k==='tema'?i.value:num(i.value)});
+    document.querySelectorAll('[data-r]').forEach(i=>{const r=p.reels[+i.dataset.r];if(i.dataset.k==='publi'){r.publi=i.checked;return}r[i.dataset.k]=i.dataset.k==='data'||i.dataset.k==='tema'?i.value:num(i.value)});
     save();
   };
   $('addR').onclick=()=>{pull();p.reels.push({data:'',plays:0,likes:0,coms:0,dur:0,tema:''});renderEdit(p)};
