@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo estratégico · Vladerson Lima</title>
+<meta name="claude:search" content="Site de uma página com um estudo estratégico de Instagram para um criador de conteúdo do sertão do Ceará: números dos Reels, gráfico de pontos por pilar de conteúdo, recomendações de parcerias e preços, cuidados e um plano de 90 dias. Visual em amarelo-sol, azul e vermelho, como uma proposta comercial ou um relatório de consultoria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: proposta de consultoria, confiante e direta, falando com o próprio criador.
+   IDEA: um cartaz de festa do interior: faixa amarelo-sol, letras fortes, cores do Fortaleza (azul e vermelho).
+   PICTURE: a foto dele num sol, ao lado do número 905 mil; depois o gráfico de cada Reel por pilar.
+   COLOUR and TYPE: sol #f5b800 dominante na capa, azul #15336b de apoio, vermelho #d7261e só para destaque; Archivo + Inter.
+   LAYOUT: bandas de largura total, conteúdo até 1160px, menu de âncoras que rola no celular. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a33);--ink:light-dark(#141414,#f1f3f8);--mute:light-dark(#555b66,#aab3c5);--line:light-dark(#e6e3da,#22345a);--sun:#f5b800;--blue:light-dark(#15336b,#8fb0ec);--blueband:light-dark(#15336b,#0a1530);--red:light-dark(#d7261e,#ff6b5e);--card:light-dark(#faf8f2,#112447)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,18px)}
+.band{padding:clamp(40px,6vw,80px) 0}
+nav{position:sticky;top:0;z-index:5;background:var(--blueband);color:#fff}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+nav b{flex:none;font-family:Archivo;margin-right:8px;color:var(--sun)}
+.hero{background:var(--sun);color:#141414}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(36px,6vw,72px)}
+.kick{font-weight:600;font-size:15px}
+.hero h1{font-size:clamp(36px,5vw,62px);font-weight:800;margin:10px 0 16px}
+.hero h1 em{font-style:normal;color:#15336b}
+.lead{font-size:clamp(18px,1.8vw,21px);max-width:34em}
+.by{margin-top:22px;font-size:15px}
+.sun{position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:center}
+.sun svg{position:absolute;inset:0;width:100%;height:100%}
+.sun img{position:absolute;inset:18%;width:64%;height:64%;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:0 12px 30px rgba(21,51,107,.3)}
+.sun .tag{position:absolute;right:2%;bottom:6%;background:#15336b;color:#fff;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.3}
+.sun .tag b{display:block;font-family:Archivo;font-size:22px;color:var(--sun)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #141414}
+.stat{padding:18px 16px 0 0}
+.stat b{display:block;font-family:Archivo;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.1;white-space:nowrap}
+.stat span{font-size:14px}
+.intro{max-width:46em;color:var(--mute);margin-top:12px}
+.fig{position:relative;height:380px;margin-top:24px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--blueband);color:#fff;font-size:14px;line-height:1.35;padding:8px 10px;border-radius:8px;max-width:240px;transform:translate(-50%,-115%);opacity:0;transition:opacity .15s}
+.tip b{color:var(--sun)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .num{font-family:Archivo;font-weight:800;font-size:34px;line-height:1.1;margin:10px 0 2px}
+.card .num small{font-size:14px;font-weight:500;color:var(--mute);font-family:Inter}
+.card p{font-size:15px;color:var(--mute);margin-top:8px}
+.card .rec{color:var(--ink);font-weight:500}
+.card.hot{border:2px solid var(--red)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--red);color:#fff}
+.chip.b{background:var(--blue);color:var(--bg)}
+.callout{margin-top:24px;background:var(--blueband);color:#fff;border-radius:16px;padding:22px 24px;display:grid;gap:6px}
+.callout b{font-family:Archivo;font-size:22px;color:var(--sun)}
+.blue{background:var(--blueband);color:#f1f3f8}
+.blue .intro{color:#c8d3ea}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:28px 0 0;padding:0;list-style:none}
+.steps li{counter-increment:s;border-top:3px solid var(--sun);padding-top:12px;font-size:15px;color:#c8d3ea}
+.steps li b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
+.steps li b::before{content:counter(s) ". ";color:var(--sun)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
+th{text-align:left;font-size:13px;font-weight:600;padding:10px 12px;border-bottom:2px solid currentColor}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.blue td{border-color:#2a4478}
+td.n{white-space:nowrap;font-weight:600}
+.blue td.n{color:var(--sun)}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.blue .note{color:#c8d3ea}
+.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:22px}
+.brands div{border-left:3px solid var(--sun);padding-left:12px;font-size:15px;color:#c8d3ea}
+.brands b{color:#fff;display:block}
+.risk h3{font-size:18px;margin-top:8px}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px;position:relative}
+.phase{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card);display:flex;flex-direction:column}
+.phase.last{border:2px solid var(--blue)}
+.phase .days{font-size:14px;color:var(--mute)}
+.phase ul{margin:14px 0 18px;padding-left:18px;font-size:15px}
+.phase li{margin-bottom:6px}
+.gate{margin-top:auto;display:flex;gap:10px;align-items:center;font-weight:600;font-family:Archivo;font-size:17px}
+.gate i{width:16px;height:16px;transform:rotate(45deg);border:2px solid var(--blue);flex:none}
+.phase.last .gate i{background:var(--red);border-color:var(--red)}
+.goals td:first-child{font-weight:500}
+.goals td.meta{font-weight:700;color:var(--red);white-space:nowrap}
+footer{background:var(--sun);color:#141414;padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer b{font-family:Archivo;font-size:22px}
+footer p{font-size:14px;max-width:40em}
+.cta[hidden]{display:none}.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:#15336b;color:#fff;font-weight:600;text-decoration:none}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.sun{max-width:300px;order:-1}.plan{grid-template-columns:minmax(0,1fr)}.fig{height:440px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:12px;color:var(--mute)}.stack td:empty{display:none}.stat span{font-size:13px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav aria-label="Seções"><div class="wrap"><b>@vladersonmacedo</b><a href="#numeros">Números</a><a href="#pilares">Pilares</a><a href="#parcerias">Parcerias</a><a href="#cuidados">Cuidados</a><a href="#plano">Plano de 90 dias</a><a href="#metas">Metas</a></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kick">Estudo estratégico de Instagram · dezembro de 2026</div>
+      <h1>905 mil visualizações em 16 dias. <em>Hora de virar parcerias fixas.</em></h1>
+      <p class="lead">Vladerson Lima tem audiência de sobra e um personagem raro, o Vô JB. O que falta é vender as parcerias com método: mídia kit, preço por entrega e relatório para cada marca.</p>
+      <div class="stats" style="margin-top:28px">
+        <div class="stat"><b>57,6 mil</b><span>seguidores, perfil verificado</span></div>
+        <div class="stat"><b>11,2 mil</b><span>visualizações num Reel típico</span></div>
+        <div class="stat"><b>516 mil</b><span>no maior vídeo do período</span></div>
+      </div>
+      <p class="by">Preparado por <b>Gabriela Pires</b>, estrategista · para Vladerson Lima, de Tauá/CE</p>
+    </div>
+    <div class="sun" aria-hidden="true">
+      <svg viewBox="0 0 400 400"><g stroke="#15336b" stroke-width="5" stroke-linecap="round" opacity=".9" id="rays"></g><circle cx="200" cy="200" r="138" fill="#fff" opacity=".35"/></svg>
+      <img src="data:image/jpeg;base64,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" alt="">
+      <div class="tag"><b>Vladerson Lima</b>criador de conteúdo · Tauá/CE</div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="numeros">
+  <div class="wrap">
+    <h2>A publi da Avelloz rendeu 6 vezes a mediana do perfil</h2>
+    <p class="intro">Cada ponto é um Reel publicado de 23/11 a 08/12/2026, agrupado pelo tipo de conteúdo. A escala é logarítmica para caber o vídeo de 516 mil ao lado dos outros. Toque ou passe o mouse num ponto para ver o tema.</p>
+    <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Visualizações de cada Reel por pilar de conteúdo"></svg><div class="tip" id="tip"></div></div>
+    <div class="legend"><span><i style="background:var(--red)"></i>Publi</span><span><i style="background:var(--blue)"></i>Conteúdo próprio</span><span>Linha tracejada: mediana do perfil</span></div>
+  </div>
+</section>
+
+<section class="band" id="pilares" style="padding-top:0">
+  <div class="wrap">
+    <h2>O humor do Vô JB rende o dobro da política</h2>
+    <p class="intro">O Vô JB é o motor do perfil, mas o formato que mais rende com ele é o humor do dia a dia. Os Reels com hashtag partidária tiveram a metade das visualizações. A exceção foi o vídeo dele votando, que viralizou pelo lado cívico e emocionante.</p>
+    <div class="cards">
+      <article class="card hot"><span class="chip">Carro-chefe</span><h3 style="margin-top:12px">Vô JB: humor e rotina</h3><div class="num">16,7 mil <small>mediana · 7 Reels</small></div><p>Traz alcance e centenas de comentários.</p><p class="rec">Manter de 4 a 5 por semana.</p></article>
+      <article class="card"><span class="chip b">Rever</span><h3 style="margin-top:12px">Vô JB: política e eleição</h3><div class="num">8,1 mil <small>mediana · 9 Reels</small></div><p>Viraliza às vezes, mas afasta marcas.</p><p class="rec">Trocar por momentos cívicos, sem hashtag partidária.</p></article>
+      <article class="card"><span class="chip b">Seguro para marcas</span><h3 style="margin-top:12px">Maria Laura (filha)</h3><div class="num">8,0 mil <small>mediana · 3 Reels</small></div><p>Fala com o público familiar.</p><p class="rec">De 1 a 2 por semana.</p></article>
+      <article class="card"><span class="chip">Receita</span><h3 style="margin-top:12px">Publis</h3><div class="num">39,8 mil <small>mediana · 2 Reels</small></div><p>Avelloz e Vonix Tá Limpo Tauá.</p><p class="rec">Entrar com o Vô JB ou com a família, como na Avelloz.</p></article>
+    </div>
+    <div class="callout"><b>O pilar que falta: o Sertão</b><span>A bio promete “Sertão” e “Tauá”, mas quase nenhum Reel mostra a região, a comida, o trabalho e as pessoas de lá. É o pilar que mais combina com marcas regionais e o que menos depende de uma só pessoa. Os Reels de 31 a 60 segundos tiveram mediana de 15 mil visualizações, contra 8 mil dos de até 30 segundos.</span></div>
+  </div>
+</section>
+
+<section class="band blue" id="parcerias">
+  <div class="wrap">
+    <h2>Cinco passos para vender parcerias com método</h2>
+    <p class="intro">Hoje as parcerias chegam pelo direct e são negociadas caso a caso. As 68,2 mil visualizações da Avelloz, mostradas num relatório, são o argumento para a renovação e para a próxima marca.</p>
+    <ol class="steps">
+      <li><b>Mídia kit</b>Uma página com o Vô JB, os números de 30 dias e os cases Avelloz e Vonix.</li>
+      <li><b>Tabela de preços</b>Preço por entrega, com a regra de cálculo à vista para a marca.</li>
+      <li><b>Contrato simples</b>Entregas, prazo, aprovação do roteiro, uso de imagem e exclusividade.</li>
+      <li><b>Relatório pós-campanha</b>Em até 7 dias, com visualizações, curtidas, comentários e prints.</li>
+      <li><b>Contato na bio</b>Link com WhatsApp comercial e destaque “Parcerias”.</li>
+    </ol>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Entrega</th><th>Base de visualizações</th><th>Faixa sugerida</th></tr></thead>
+      <tbody>
+        <tr><td>Reel padrão (família ou Sertão)</td><td>11 mil, a mediana do perfil</td><td class="n">R$ 550 a R$ 1.100</td></tr>
+        <tr><td>Reel com o Vô JB</td><td>16,7 mil, a mediana do Vô JB sem política</td><td class="n">R$ 850 a R$ 1.700</td></tr>
+        <tr><td>Sequência de 3 Stories</td><td>Medir o alcance nos Insights</td><td class="n">20% a 30% do Reel</td></tr>
+        <tr><td>Pacote mensal: 2 Reels e 6 Stories</td><td>Soma das entregas</td><td class="n">10% a 15% de desconto</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Referência inicial: visualizações esperadas × R$ 50 a R$ 100 por mil. Ajustar depois das 3 primeiras negociações.</p>
+    <h3 style="margin-top:36px;color:#fff">Marcas com mais afinidade</h3>
+    <div class="brands">
+      <div><b>Comércio de Tauá e região</b>Motos, material de construção, supermercados, farmácias e óticas.</div>
+      <div><b>Família e idoso</b>Correspondentes bancários, planos de saúde e laboratórios.</div>
+      <div><b>Comida do dia a dia</b>Café, cuscuz e refrigerante. O bolo com Coca-Cola já mostra o encaixe.</div>
+      <div><b>Times e eventos do Ceará</b>O vídeo da torcida pelo Fortaleza fez 19,1 mil visualizações.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cuidados">
+  <div class="wrap">
+    <h2>Seis cuidados para proteger a renda e a reputação</h2>
+    <p class="intro">O maior risco é depender de uma pessoa de 101 anos e de um tema que divide o público.</p>
+    <div class="cards">
+      <article class="card risk"><span class="chip">Principal</span><h3>Dependência do Vô JB</h3><p>16 dos 22 Reels são dele. Gravar com calma e fortalecer a família e o Sertão como pilares próprios.</p></article>
+      <article class="card risk"><span class="chip">Principal</span><h3>Política partidária</h3><p>Afasta metade do público e muitas marcas. Falar de cidadania e memória, sem partido.</p></article>
+      <article class="card risk"><h3>Bem-estar do Vô JB</h3><p>Combinar com a família o que ele topa gravar. Não expor momentos de saúde frágil.</p></article>
+      <article class="card risk"><h3>Fim do assunto eleição</h3><p>Parte dos virais depende de um tema que passou. Testar quadros fixos novos.</p></article>
+      <article class="card risk"><h3>Parcerias sem contrato</h3><p>Sem entrega e prazo escritos, a marca não renova. Contrato simples e relatório em toda publi.</p></article>
+      <article class="card risk"><h3>Reels de teste</h3><p>Dois Reels com 6 e 8 visualizações. Conferir no app antes de repetir o formato.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plano" style="padding-top:0">
+  <div class="wrap">
+    <h2>Em 90 dias, de parcerias avulsas a 3 marcas recorrentes</h2>
+    <p class="intro">Cada fase termina com uma entrega que dá para conferir. A primeira não depende de nenhuma marca e começa na semana do sim.</p>
+    <div class="plan">
+      <article class="phase"><h3>Arrumar a casa</h3><span class="days">Dias 1 a 30</span><ul><li>Mídia kit de uma página</li><li>Link comercial e destaque Parcerias na bio</li><li>Contrato padrão de publi</li><li>Relatório da publi Avelloz</li><li>Fim da hashtag partidária</li></ul><div class="gate"><i></i>Mídia kit pronto</div></article>
+      <article class="phase"><h3>Vender</h3><span class="days">Dias 31 a 60</span><ul><li>Oferecer pacotes a 10 marcas da região de Tauá</li><li>Estrear o quadro do Sertão</li><li>Maria Laura de 1 a 2 vezes por semana</li><li>Relatório de toda publi</li></ul><div class="gate"><i></i>Primeiro pacote fechado</div></article>
+      <article class="phase last"><h3>Recorrência</h3><span class="days">Dias 61 a 90</span><ul><li>Contratos de 3 meses</li><li>Relatório mensal às marcas</li><li>Revisar preços pelos resultados entregues</li><li>Medir as metas abaixo</li></ul><div class="gate"><i></i>3 marcas recorrentes</div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="metas" style="padding-top:0">
+  <div class="wrap">
+    <h2>Como saber se está funcionando</h2>
+    <div class="scroll"><table class="stack goals">
+      <thead><tr><th>Métrica</th><th>Hoje</th><th>Meta em 90 dias</th></tr></thead>
+      <tbody>
+        <tr><td>Marcas com contrato recorrente</td><td>Nenhuma, só parcerias avulsas</td><td class="meta">3</td></tr>
+        <tr><td>Visualizações num Reel típico</td><td>11,2 mil</td><td class="meta">15 mil</td></tr>
+        <tr><td>Seguidores</td><td>57,6 mil</td><td class="meta">70 mil</td></tr>
+        <tr><td>Reels com hashtag partidária</td><td>9 de 22</td><td class="meta">0</td></tr>
+        <tr><td>Publis com relatório para a marca</td><td>Nenhuma</td><td class="meta">Todas</td></tr>
+        <tr><td>Reels de Sertão e família</td><td>4 de 22</td><td class="meta">1 a cada 3</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Metas de visualizações e de seguidores são estimativas iniciais, a revisar depois do primeiro mês.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Estudo preparado por Gabriela Pires, estrategista</b><p>Dados do perfil público @vladersonmacedo no Instagram, coletados em 10/12/2026: 22 Reels de 23/11 a 08/12/2026. Preços e metas são referências iniciais, não promessas de resultado.</p></div>
+    <a class="cta" id="cta" hidden target="_blank" rel="noopener">Falar com a Gabriela</a>
+  </div>
+</footer>
+
+<script>
+{
+const CONTATO=''; // WhatsApp com DDI e DDD, só números (ex.: 5585999999999). Vazio esconde o botão.
+const R=[
+['Vô JB: humor','05/12','Aqui tem malinado',10600],['Vô JB: humor','04/12','Agradecimento aos seguidores',17100],['Vô JB: humor','02/12','Bolo e Coca-Cola',7400],['Vô JB: humor','01/12','Tem acordo não',16700],['Vô JB: humor','01/12','Memes do Vô JB',113700],['Vô JB: humor','28/11','Torcida pelo Fortaleza',19100],['Vô JB: humor','26/11','Vô JB dando um recado',13600],
+['Vô JB: política','07/12','Memes das eleições',8000],['Vô JB: política','30/11','Vô JB votando aos 101 anos',516000],['Vô JB: política','27/11','Eleição histórica',8100],['Vô JB: política','26/11','Nem fale nesse nome',5800],['Vô JB: política','25/11','Não tem acordo',2800],['Vô JB: política','24/11','Nem fale nesse nome',21700],['Vô JB: política','24/11','Não me fale nesse nome',10900],['Vô JB: política','24/11','Antenado nas notícias',5600],['Vô JB: política','23/11','Feliz e satisfeito',16300],
+['Maria Laura','06/12','Declaração para a filha',4700],['Maria Laura','25/11','Cuide dos filhos',14500],['Maria Laura','24/11','11 meses e dramática',8000],
+['Publis','08/12','Publi Vonix Tá Limpo Tauá',11400],['Publis','07/12','Publi Avelloz',68200],
+['Pessoal','02/12','Frase de orgulho',5100]].map(([p,d,t,v])=>({p,d,t,v}));
+const LAB={'Memes do Vô JB':1,'Vô JB votando aos 101 anos':1,'Publi Avelloz':1};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=k=>k>=1e6?(k/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':(k/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil';
+const sorted=R.map(r=>r.v).sort((a,b)=>a-b),n=sorted.length,med=(sorted[Math.floor((n-1)/2)]+sorted[Math.ceil((n-1)/2)])/2;
+const pil=[...new Set(R.map(r=>r.p))];
+const rays=document.getElementById('rays');
+if(rays){let h='';for(let i=0;i<24;i++){const a=i*Math.PI/12,c=Math.cos(a),s=Math.sin(a);h+=`<line x1="${200+c*150}" y1="${200+s*150}" x2="${200+c*(i%2?178:192)}" y2="${200+s*(i%2?178:192)}"/>`}rays.innerHTML=h}
+const svg=document.getElementById('chart'),fig=document.getElementById('fig'),tip=document.getElementById('tip');
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight,narrow=W<560;
+  const L=narrow?96:150,Rt=W-(narrow?14:30),T=36,B=H-30,band=(B-T)/pil.length;
+  const x=v=>L+(Math.log10(v)-3)/3*(Rt-L),y=p=>T+pil.indexOf(p)*band+band/2;
+  const ticks=narrow?[1e3,1e4,1e5,1e6]:[1e3,3e3,1e4,3e4,1e5,3e5,1e6];
+  let s=ticks.map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${B}" stroke="var(--line)"/><text x="${x(t)}" y="${B+20}" text-anchor="middle" font-size="12" fill="var(--mute)">${fmt(t)}</text>`).join('');
+  s+=pil.map(p=>`<text x="${L-12}" y="${y(p)+5}" text-anchor="end" font-size="${narrow?12:14}" font-weight="600" fill="var(--ink)">${esc(p)}</text>`).join('');
+  s+=`<line x1="${x(med)}" x2="${x(med)}" y1="${T-12}" y2="${B}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".6"/><text x="${x(med)+6}" y="${T-16}" font-size="13" fill="var(--mute)">mediana ${fmt(med)}</text>`;
+  s+=R.map((r,i)=>`<circle data-i="${i}" cx="${x(r.v)}" cy="${y(r.p)}" r="${narrow?7:9}" fill="${r.p==='Publis'?'var(--red)':'var(--blue)'}" fill-opacity=".82" stroke="var(--bg)" stroke-width="1.5" tabindex="0" style="cursor:pointer"><title>${esc(r.t)} (${r.d}): ${r.v.toLocaleString('pt-BR')} visualizações</title></circle>`).join('');
+  s+=R.filter(r=>LAB[r.t]).map(r=>{const big=r.v>3e5;return `<text x="${big?x(r.v)-12:x(r.v)}" y="${y(r.p)-16}" text-anchor="${big?'end':'middle'}" font-size="13" font-weight="700" fill="var(--ink)">${esc(narrow&&!big?fmt(r.v):r.t.replace(' aos 101 anos','')+': '+fmt(r.v))}</text>`}).join('');
+  svg.innerHTML=s;
+};
+const show=e=>{const c=e.target.closest('circle');if(!c){tip.style.opacity=0;return}const r=R[+c.dataset.i],fb=fig.getBoundingClientRect(),cb=c.getBoundingClientRect();
+  tip.innerHTML=`${esc(r.t)}<br><b>${r.v.toLocaleString('pt-BR')}</b> visualizações · ${r.d}`;
+  tip.style.left=Math.min(Math.max(cb.left-fb.left+cb.width/2,120),fb.width-120)+'px';tip.style.top=(cb.top-fb.top)+'px';tip.style.opacity=1};
+svg.addEventListener('pointerover',show);svg.addEventListener('click',show);svg.addEventListener('focusin',show);
+svg.addEventListener('pointerleave',()=>tip.style.opacity=0);svg.addEventListener('focusout',()=>tip.style.opacity=0);
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const cta=document.getElementById('cta');
+if(CONTATO){cta.href='https://wa.me/'+CONTATO.replace(/\D/g,'')+'?text='+encodeURIComponent('Oi, Gabriela! Vi o estudo do meu Instagram e quero conversar.');cta.hidden=false}
+}
+</script>
+</body>
+</html>
